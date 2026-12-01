@@ -27,7 +27,9 @@ class WalkInFeedback extends Model
     protected $fillable = [
         'client_name',
         'client_email',
+        'client_phone',
         'visited_at',
+        'survey_completed',
         'recommend_score',
         'rating_reason',
         'satisfaction_level',
@@ -39,6 +41,7 @@ class WalkInFeedback extends Model
     {
         return [
             'visited_at' => 'datetime',
+            'survey_completed' => 'boolean',
             'recommend_score' => 'integer',
             'satisfaction_level' => 'integer',
         ];
@@ -46,6 +49,10 @@ class WalkInFeedback extends Model
 
     public function satisfactionLabel(): string
     {
+        if ($this->satisfaction_level === null) {
+            return '';
+        }
+
         return self::SATISFACTION_LABELS[$this->satisfaction_level] ?? (string) $this->satisfaction_level;
     }
 }

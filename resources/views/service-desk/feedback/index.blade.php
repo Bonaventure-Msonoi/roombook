@@ -55,13 +55,22 @@
                                     <td class="px-4 py-3 text-sm text-gray-600 whitespace-nowrap">{{ $row->visited_at->format('d M Y H:i') }}</td>
                                     <td class="px-4 py-3 text-sm text-gray-900">
                                         <div>{{ $row->client_name ?: '—' }}</div>
-                                        @if ($row->client_email)
-                                            <div class="text-xs text-gray-500">{{ $row->client_email }}</div>
+                                        <div class="text-xs text-gray-500">{{ $row->client_email ?: '—' }}</div>
+                                        @if ($row->client_phone)
+                                            <div class="text-xs text-gray-500">{{ $row->client_phone }}</div>
                                         @endif
                                     </td>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">{{ $row->recommend_score }}/10</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">{{ $row->satisfactionLabel() }}</td>
-                                    <td class="px-4 py-3 text-sm text-gray-600 max-w-xs">{{ Str::limit($row->rating_reason, 120) }}</td>
+                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">
+                                        @if ($row->survey_completed && $row->recommend_score !== null)
+                                            {{ $row->recommend_score }}/10
+                                        @else
+                                            <span class="text-gray-400 font-normal">Declined survey</span>
+                                        @endif
+                                    </td>
+                                    <td class="px-4 py-3 text-sm text-gray-700">
+                                        {{ $row->survey_completed ? $row->satisfactionLabel() : '—' }}
+                                    </td>
+                                    <td class="px-4 py-3 text-sm text-gray-600 max-w-xs">{{ $row->rating_reason ? Str::limit($row->rating_reason, 120) : '—' }}</td>
                                     <td class="px-4 py-3 text-sm text-gray-600 max-w-xs">{{ $row->improvement_suggestions ? Str::limit($row->improvement_suggestions, 120) : '—' }}</td>
                                 </tr>
                             @empty

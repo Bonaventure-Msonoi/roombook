@@ -30,6 +30,9 @@ Route::prefix('walk-in')->name('walk-in.')->group(function () {
     Route::post('/feedback', [WalkInFeedbackController::class, 'store'])
         ->middleware('throttle:20,1')
         ->name('feedback.store');
+    Route::post('/feedback/decline', [WalkInFeedbackController::class, 'decline'])
+        ->middleware('throttle:20,1')
+        ->name('feedback.decline');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
